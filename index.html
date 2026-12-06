@@ -55,13 +55,13 @@ button:hover,button:focus-visible {
   box-shadow:0 3px 0 #715025,0 0 16px #ffd06688;
 }
 button:active {transform:translateY(1px);box-shadow:0 0 9px #ffd06677}
-.experience-photos {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:center;gap:18px}
+.experience-photos {max-width:680px}
 .experience-photos .site-photo {max-height:440px;object-fit:contain;background:#0b2028}
 .music-photos {display:block;max-width:420px}
 .contact-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,255px);align-items:start;gap:24px}
 .contact-layout>.site-photo {width:100%;max-width:255px;margin:12px 0 0 auto}
 @media(max-width:600px){
-  .experience-photos,.contact-layout {grid-template-columns:1fr;gap:8px}
+  .contact-layout {grid-template-columns:1fr;gap:8px}
   .contact-layout>.site-photo {margin:12px auto 0}
 }
 @media(prefers-reduced-motion:reduce){
@@ -124,13 +124,13 @@ function photo(key,ru,en) {
 }
 function render() {
  document.documentElement.lang=tr('ru','en');
- document.title=tr('Алина Беляева — Разрешить себе звучать','Alina Belyaeva — Give yourself permission to be heard');
+ document.title=tr('Алина Беляева — Разрешить себе звучать','Alina Belyaeva — Give yourself permission to make sound');
  get('#home').textContent=tr('Алина Беляева','Alina Belyaeva');
  get('#language').textContent=tr('EN','RU');
  get('#language').lang=tr('en','ru');
  get('nav').setAttribute('aria-label',tr('Разделы','Sections'));
  get('nav').innerHTML=sections.map(([id,label])=>`<button data-go="${id}">${label[lang]}</button>`).join('');
- get('main').innerHTML=`<section class="hero" id="top"><div class="art" aria-hidden="true"><img src="${embeddedAssets[tr('aurora.jpg','cosmos.jpg')]}" alt="">${lang ? '<div class="english-card"><div class="english-copy"><div class="english-name">Alina Belyaeva</div><div class="english-divider"><span>◆</span></div><div class="english-role">Vocal and Music Therapist <span>•</span><br> Vocal Coach <span>•</span> Singer</div></div></div>' : ''}</div><div class="hero-copy"><h1>${tr('Разрешить себе звучать','Give yourself permission to be heard')}</h1><button data-go="approach">${tr('Обо мне','About me')}</button></div></section>`+sections.map(([id,label,title,lead,panels])=>`<section class="chapter" id="${id}"><h2>${title[lang]}</h2><p class="lead">${lead[lang]}</p>${id==='experience'?'<div class="experience-photos">'+photo('expert','Алина Беляева','Alina Belyaeva')+photo('singer1','Алина Беляева с гитарой','Alina Belyaeva with a guitar')+'</div>':''}${id==='music'?resource('yandex')+'<div class="music-photos">'+photo('singer2','Алина Беляева, певица','Alina Belyaeva, singer')+'</div>':''}${id==='contacts'?'<div class="contact-layout"><div>'+panels.map(panel).join('')+'</div>'+photo('portrait','Портрет Алины Беляевой','Portrait of Alina Belyaeva')+'</div>':panels.map(panel).join('')}</section>`).join('');
+ get('main').innerHTML=`<section class="hero" id="top"><div class="art" aria-hidden="true"><img src="${embeddedAssets[tr('aurora.jpg','cosmos.jpg')]}" alt="">${lang ? '<div class="english-card"><div class="english-copy"><div class="english-name">Alina Belyaeva</div><div class="english-divider"><span>◆</span></div><div class="english-role">Vocal and Music Therapist <span>•</span><br> Vocal Coach <span>•</span> Singer</div></div></div>' : ''}</div><div class="hero-copy"><h1>${tr('Разрешить себе звучать','Give yourself permission to make sound')}</h1><button data-go="approach">${tr('Обо мне','About me')}</button></div></section><div class="portrait">${photo('portrait','Алина Беляева в лесу','Alina Belyaeva in the woods')}</div>`+sections.map(([id,label,title,lead,panels])=>`<section class="chapter" id="${id}"><h2>${title[lang]}</h2><p class="lead">${lead[lang]}</p>${id==='experience'?'<div class="experience-photos">'+photo('singer1','Алина Беляева с гитарой','Alina Belyaeva with a guitar')+'</div>':''}${id==='music'?resource('yandex')+'<div class="music-photos">'+photo('singer2','Алина Беляева, певица','Alina Belyaeva, singer')+'</div>':''}${id==='contacts'?'<div class="contact-layout"><div>'+panels.map(panel).join('')+'</div>'+photo('expert','Портрет Алины Беляевой','Portrait of Alina Belyaeva')+'</div>':panels.map(panel).join('')}</section>`).join('');
  get('footer').textContent=tr('Алина Беляева · Казань','Alina Belyaeva · Kazan');
 }
 function go(id) {
