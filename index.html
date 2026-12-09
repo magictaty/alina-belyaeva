@@ -76,7 +76,14 @@ button:active {transform:translateY(1px);box-shadow:0 0 9px #ffd06677}
 
 body {color:#f7f0e2;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.6}
 h1,h2,.hero-copy {font-family:Georgia,"Times New Roman",serif}
-.panel>summary,.qr>summary {color:inherit}
+button,.panel>summary,.qr>summary {
+ color:#ffe5a3;
+ font-family:Georgia,"Times New Roman",serif;
+ font-style:italic;
+ font-weight:400;
+ text-shadow:0 1px #a97429,0 2px #402716;
+}
+.panel>summary:hover,.qr>summary:hover,button:hover {color:#ffe5a3}
 @media (prefers-reduced-motion:no-preference) {
  .chapter.reveal-ready {transition:opacity .55s ease,transform .55s ease}
  .chapter.reveal-ready:not(.reveal-visible):not(:focus-within):not(:target) {opacity:0;transform:translateY(14px)}
